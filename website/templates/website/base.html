@@ -1,0 +1,52 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Elegant Chauffeurs UK{% endblock %}</title>
+<meta name="description" content="{% block description %}Luxury chauffeur service across London and the surrounding areas. Mercedes-Benz, Rolls-Royce, Bentley and Sprinter.{% endblock %}">
+<link rel="icon" href="{% static 'website/uploads/uec-icon-150x150.png' %}" sizes="32x32">
+<link rel="icon" href="{% static 'website/uploads/uec-icon-300x300.png' %}" sizes="192x192">
+<link rel="apple-touch-icon" href="{% static 'website/uploads/uec-icon-300x300.png' %}">
+<link rel="stylesheet" href="{% static 'website/css/site.css' %}">
+{% block extra_head %}{% endblock %}
+</head>
+<body class="{% block body_class %}page{% endblock %}">
+<div class="wp-site-blocks"><header class="wp-block-template-part">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&#038;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&#038;family=Outfit:wght@500;600;700&#038;display=swap" rel="stylesheet">
+<div class="uec uec-top"><div class="uec-wrap"><span class="uec-hide">Luxury chauffeur service across London &amp; the surrounding areas</span><span>Call to book: <a href="tel:+447593863743">+44 7593 863743</a></span></div></div>
+<div class="uec uec-header"><div class="uec-wrap"><nav class="uec-nav" aria-label="Main menu">
+<a class="uec-brand" href="/"><img decoding="async" src="{% static 'website/uploads/uec-crest.png' %}" alt="UK Elegant Chauffeurs crest" width="56" height="116"><span>Elegant Chauffeurs<small>London &middot; UK</small></span></a>
+<input type="checkbox" id="uec-tog" class="uec-tog" aria-hidden="true">
+<ul class="uec-menu">
+<li><a href="/">Home</a></li>
+<li class="uec-has"><a href="/services/">Services</a><div class="uec-drop"><a href="/services/#airport">Airport Transfers<span>All London airports</span></a><a href="/services/#weddings">Weddings<span>Bridal &amp; guest cars</span></a><a href="/services/#corporate">Corporate Travel<span>Meetings &amp; roadshows</span></a><a href="/services/#funerals">Funerals<span>Respectful transport</span></a></div></li>
+<li class="uec-has"><a href="/fleet/">Fleet</a><div class="uec-drop"><a href="/fleet/s-class/">S Class<span>First class saloon</span></a><a href="/fleet/e-class/">E Class<span>Executive saloon</span></a><a href="/fleet/v-class/">V Class<span>Group travel</span></a><a href="/fleet/jet-class/">Jet Class<span>VIP group travel</span></a><a href="/fleet/#sprinter-15-seater">Sprinter 15 Seater<span>Up to 15 passengers</span></a><a href="/fleet/#rolls-royce-cullinan">Rolls-Royce Cullinan<span>Prestige SUV</span></a><a href="/fleet/#rolls-royce-phantom">Rolls-Royce Phantom<span>Prestige limousine</span></a><a href="/fleet/#rolls-royce-ghost">Rolls-Royce Ghost<span>Prestige saloon</span></a><a href="/fleet/#bentley">Bentley<span>Luxury saloon</span></a></div></li>
+<li><a href="/hourly-chauffeur-hire/">Hourly Price</a></li>
+<li><a href="/contact/">Contact</a></li>
+</ul>
+<div class="uec-acts"><a class="uec-call" href="tel:+447593863743" aria-label="Call +44 7593 863743"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></i><span><small>Call us</small>+44 7593 863743</span></a><a class="uec-btn" href="/contact/#book">Book Now</a><label for="uec-tog" class="uec-burger" aria-label="Open menu"><span><i></i><i></i><i></i></span></label></div>
+</nav></div></div>
+<style>.uec-frame::after{display:none!important}.uec-frame{margin:0;overflow:hidden;border-radius:28px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5),0 0 0 1px rgba(201,160,69,.35)}.uec-frame img{animation:uecKb 16s ease-in-out infinite alternate}@keyframes uecKb{from{transform:scale(1)}to{transform:scale(1.08)}}@media(prefers-reduced-motion:reduce){.uec-frame img{animation:none}}</style>
+
+</header>
+{% block content %}{% endblock %}
+<footer class="wp-block-template-part">
+<footer class="uec uec-footer"><div class="uec-wrap">
+<div class="uec-fgrid">
+<div><img decoding="async" src="{% static 'website/uploads/uec-logo-gold.png' %}" alt="UK Elegant Chauffeurs" loading="lazy"><p>Professional chauffeur service based in North London. Reliable, comfortable and luxury travel across London and the surrounding areas.</p><div class="uec-btns"><a class="uec-btn" href="/contact/#book">Book a chauffeur</a></div></div>
+<div><h4>Company</h4><ul><li><a href="/">Home</a></li><li><a href="/about/">About us</a></li><li><a href="/fleet/">Our fleet</a></li><li><a href="/areas/">Areas we cover</a></li><li><a href="/events/">UK events</a></li><li><a href="/blog/">Blog</a></li><li><a href="/faqs/">FAQs</a></li></ul></div>
+<div><h4>Services</h4><ul><li><a href="/airports/">Airport transfers</a></li><li><a href="/services/#weddings">Wedding cars</a></li><li><a href="/services/#corporate">Corporate travel</a></li><li><a href="/services/#funerals">Funerals</a></li></ul></div>
+<div><h4>Get in touch</h4><div class="uec-fc"><a href="tel:+447593863743"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></i><span>+44 7593 863743</span></a><a href="/contact/#book"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><span>Book online in 3 steps</span></a></div></div>
+</div>
+<div class="uec-fword" aria-hidden="true">ELEGANT CHAUFFEURS</div>
+<div class="uec-fbar"><span>&copy; 2026 UK Elegant Chauffeurs. All rights reserved.</span><span><a href="/contact/">Contact</a> &nbsp;&middot;&nbsp; <a href="/faqs/">FAQs</a> &nbsp;&middot;&nbsp; <a href="#">Back to top &uarr;</a></span></div>
+</div></footer>
+<div class="uec uec-fab"><a class="wa" href="/contact/#book" aria-label="Send a booking enquiry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C7 3 3 6.600 3 11c0 2 .800 3.800 2.200 5.200L4 21l5-1.600c1 .300 2 .400 3 .400 5 0 9-3.600 9-8s-4-8-9-8z"/></svg></a><a class="ph" href="tel:+447593863743" aria-label="Call UK Elegant Chauffeurs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.250.200 2.450.570 3.570a1 1 0 0 1-.250 1z"/></svg></a></div>
+<div class="uec uec-mbar"><a href="tel:+447593863743">Call</a><a href="/contact/#book">Book now</a></div>
+
+</footer></div>
+<script src="{% static 'website/js/site.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,227 @@
+{% extends "website/base.html" %}{% load static %}
+{% block title %}Contact Us &#8211; Elegent Chauffeurs Uk{% endblock %}
+{% block body_class %}wp-singular page-template-default page page-id-21 wp-embed-responsive wp-theme-twentytwentyfive{% endblock %}
+{% block content %}
+<div class="entry-content alignfull wp-block-post-content is-layout-flow wp-block-post-content-is-layout-flow">
+<section class="uec uec-hero uec-hero--page" style="background-image:url({% static 'website/uploads/uec-s3-blur.jpg' %})"><div class="uec-wrap"><p class="uec-crumb"><a href="/">Home</a> &nbsp;/&nbsp; Book &amp; Contact</p><p class="uec-eyebrow">Book online</p><h1 class="uec-h1">Book your chauffeur <em>in three steps.</em></h1><p class="uec-lead">Search your pick-up and drop-off by UK postcode, choose your car, see your estimated price and send your enquiry. We confirm your quote personally.</p></div></section>
+
+
+
+<section id="book" class="uec uec-sec uec-sec--alt" style="scroll-margin-top:110px"><div class="uec-wrap uec-wiz">
+<form class="uec-wizcard" id="uec-wiz" novalidate>
+<div class="uec-prog"><span class="on"><b>1</b><i>Journey</i></span><span><b>2</b><i>Vehicle</i></span><span><b>3</b><i>Your details</i></span></div>
+<div class="uec-step on"><h3>Where and when?</h3>
+<div class="uec-seg"><input type="radio" name="Trip" id="wt1" value="One way" checked><label for="wt1">One way</label><input type="radio" name="Trip" id="wt2" value="Return"><label for="wt2">Return</label><input type="radio" name="Trip" id="wt3" value="By the hour"><label for="wt3">By the hour</label></div>
+<div class="uec-f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg><label>Pick-up</label><input name="Pickup" data-uec-ac placeholder="Start typing a UK postcode, place or airport" required aria-label="Pick-up location"></div>
+<div class="uec-f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></svg><label>Drop-off</label><input name="Dropoff" data-uec-ac placeholder="e.g. N13, Heathrow, Mayfair" required aria-label="Drop-off location"></div>
+<div class="uec-f2"><div class="uec-f"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><label>Date</label><input type="date" name="Date" required aria-label="Date"></div><div class="uec-f"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><label>Pick-up time</label><input type="time" name="Time" required aria-label="Pick-up time"></div></div>
+<div class="uec-f2" id="uec-ret" hidden><div class="uec-f"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><label>Return date</label><input type="date" name="Return date" aria-label="Return date"></div><div class="uec-f"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><label>Return time</label><input type="time" name="Return time" aria-label="Return time"></div></div>
+<div id="uec-hrs" hidden><div class="uec-f"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><label>How many hours?</label><select name="Hours" aria-label="Hours"><option value="3 hours">3 hours (minimum)</option><option value="4 hours">4 hours</option><option value="5 hours">5 hours</option><option value="6 hours">6 hours</option><option value="7 hours">7 hours</option><option value="8 hours">8 hours (full day rate)</option><option value="10 hours">10 hours</option><option value="12 hours">12 hours</option></select></div></div>
+<div class="uec-f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v12l-4 4H5z"/><path d="M9 9h6M9 13h4"/></svg><label>House number / street / flight number (optional)</label><input name="Address details" placeholder="e.g. 12 High Street, or flight BA123" aria-label="Address details"></div>
+</div>
+<div class="uec-step"><h3>Choose your vehicle</h3>
+<div class="uec-veh"><input type="radio" name="Vehicle" id="wv0" value="Mercedes-Benz S Class"><label for="wv0"><img decoding="async" src="{% static 'website/uploads/uec-new-06-mercedes-s-class.jpg' %}" alt="Mercedes-Benz S Class" loading="lazy"><span>S Class<small>Up to 3 passengers · First class</small></span></label><input type="radio" name="Vehicle" id="wv1" value="Mercedes-Benz E Class" checked><label for="wv1"><img decoding="async" src="{% static 'website/uploads/uec-new-07-mercedes-e-class.jpg' %}" alt="Mercedes-Benz E Class" loading="lazy"><span>E Class<small>Up to 3 passengers · Executive</small></span></label><input type="radio" name="Vehicle" id="wv2" value="Mercedes-Benz V Class"><label for="wv2"><img decoding="async" src="{% static 'website/uploads/uec-v-class-blur.jpg' %}" alt="Mercedes-Benz V Class" loading="lazy"><span>V Class<small>Up to 7 passengers · Group travel</small></span></label><input type="radio" name="Vehicle" id="wv4" value="Mercedes-Benz Jet Class"><label for="wv4"><img decoding="async" src="{% static 'website/uploads/uec-v-class-blur.jpg' %}" alt="Mercedes-Benz Jet Class" loading="lazy"><span>Jet Class<small>Up to 4 passengers &middot; VIP lounge cabin</small></span></label><input type="radio" name="Vehicle" id="wv5" value="Mercedes-Benz Sprinter 15 Seater"><label for="wv5"><img decoding="async" src="{% static 'website/uploads/uec-sprinter-15-seater.jpg' %}" alt="Mercedes-Benz Sprinter 15 seater minibus" loading="lazy"><span>Sprinter 15 Seater<small>Up to 15 passengers &middot; Group travel</small></span></label><input type="radio" name="Vehicle" id="wv6" value="Rolls-Royce Cullinan"><label for="wv6"><img decoding="async" src="{% static 'website/uploads/uec-ph-rolls-royce-cullinan.jpg' %}" alt="Rolls-Royce Cullinan" loading="lazy"><span>Rolls-Royce Cullinan<small>Up to 3 passengers &middot; Prestige SUV</small></span></label><input type="radio" name="Vehicle" id="wv7" value="Rolls-Royce Phantom"><label for="wv7"><img decoding="async" src="{% static 'website/uploads/uec-ph-rolls-royce-phantom.jpg' %}" alt="Rolls-Royce Phantom" loading="lazy"><span>Rolls-Royce Phantom<small>Up to 3 passengers &middot; Prestige limousine</small></span></label><input type="radio" name="Vehicle" id="wv8" value="Rolls-Royce Ghost"><label for="wv8"><img decoding="async" src="{% static 'website/uploads/uec-ph-rolls-royce-ghost.jpg' %}" alt="Rolls-Royce Ghost" loading="lazy"><span>Rolls-Royce Ghost<small>Up to 3 passengers &middot; Prestige saloon</small></span></label><input type="radio" name="Vehicle" id="wv9" value="Bentley"><label for="wv9"><img decoding="async" src="{% static 'website/uploads/uec-ph-bentley.jpg' %}" alt="Bentley" loading="lazy"><span>Bentley<small>Up to 3 passengers &middot; Prestige saloon</small></span></label></div>
+<div class="uec-f2"><div class="uec-f"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><label>Passengers</label><select name="Passengers" aria-label="Passengers"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option></select></div><div class="uec-f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h8l8 8-8 8-8-8z"/><circle cx="8.500" cy="8.500" r="1.200"/></svg><label>Luggage</label><select name="Luggage" aria-label="Luggage"><option>No luggage</option><option>1-2 suitcases</option><option>3-4 suitcases</option><option>5+ suitcases</option></select></div></div>
+<div class="uec-f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.500-5a2 2 0 0 1 2-1.500h7a2 2 0 0 1 2 1.500L19 16M4 16h16v3H4zM7 19v2M17 19v2"/></svg><label>Type of journey</label><select name="Service" aria-label="Type of journey"><option>Airport transfer</option><option>Wedding</option><option>Corporate travel</option><option>Prom night</option><option>School run</option><option>Funeral</option><option>Private hire</option><option>Special occasion</option><option>Event</option><option>Other</option></select></div>
+</div>
+<div class="uec-step"><h3>Your details</h3>
+<div class="uec-f2"><div class="uec-f"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><label>Full name</label><input name="Name" required autocomplete="name" aria-label="Full name"></div><div class="uec-f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><label>Phone number</label><input name="Phone" type="tel" required autocomplete="tel" aria-label="Phone number"></div></div>
+<div class="uec-f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v12l-4 4H5z"/><path d="M9 9h6M9 13h4"/></svg><label>Email (optional)</label><input name="Email" type="email" autocomplete="email" aria-label="Email"></div>
+<div class="uec-f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v12l-4 4H5z"/><path d="M9 9h6M9 13h4"/></svg><label>Anything else we should know? (optional)</label><textarea name="Notes" aria-label="Notes"></textarea></div>
+</div>
+<p class="uec-err" id="uec-err" role="alert"></p>
+<div class="uec-wiznav"><button type="button" class="uec-btn uec-btn--ghost" id="uec-back" hidden>Back</button><button type="button" class="uec-btn" id="uec-next" style="margin-left:auto">Continue</button></div>
+<p class="uec-result" id="uec-done" hidden style="display:block;margin-top:16px"><b>Almost done.</b>Your enquiry has opened in WhatsApp. Press send there and we will reply with your quote. If it did not open, call us on +44 7593 863743.</p>
+<p class="uec-book-note">Your enquiry opens in WhatsApp, ready to send to our team. No payment is taken online.</p>
+</form>
+<aside class="uec-sum"><h3>Your journey</h3><dl id="uec-dl"></dl><div id="uec-mini"></div><a class="uec-call" href="tel:+447593863743"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.250.200 2.450.570 3.570a1 1 0 0 1-.250 1z"/></svg></i><span><small>Prefer to talk? Call us</small>+44 7593 863743</span></a></aside>
+</div></section>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script><script>document.addEventListener('DOMContentLoaded',function(){var d=document,f=d.getElementById('uec-wiz');if(!f)return;var s=0,steps=f.querySelectorAll('.uec-step'),prog=f.querySelectorAll('.uec-prog span'),next=d.getElementById('uec-next'),back=d.getElementById('uec-back'),err=d.getElementById('uec-err'),dl=d.getElementById('uec-dl'),ret=d.getElementById('uec-ret'),hrs=d.getElementById('uec-hrs');
+function q(n){return f.elements[n]}function both(a,b){return a?!!b:false}function chk(n){var e=f.querySelector('input[name="'+n+'"]:checked');return e?e.value:''}
+function setRadio(n,v){f.querySelectorAll('input[name="'+n+'"]').forEach(function(r){if(v){if(r.value.indexOf(v)>-1)r.checked=true}})}
+try{var o=JSON.parse(sessionStorage.getItem('uecBook')||'null');if(o){['Pickup','Dropoff','Date','Time','Hours'].forEach(function(k){if(o[k])q(k).value=o[k];if(o[k+'_ll']){q(k).dataset.lat=o[k+'_ll'][0];q(k).dataset.lng=o[k+'_ll'][1]}});if(o.Trip)setRadio('Trip',o.Trip);if(o.Vehicle)setRadio('Vehicle',o.Vehicle.replace('Mercedes-Benz ',''));sessionStorage.removeItem('uecBook')}}catch(x){}
+var today=new Date().toISOString().slice(0,10);q('Date').min=today;q('Return date').min=today;
+function trip(){var v=chk('Trip');ret.hidden=v!=='Return';hrs.hidden=v!=='By the hour';q('Dropoff').required=v!=='By the hour'}
+function ll(n){var e=q(n);return e.dataset.lat?[+e.dataset.lat,+e.dataset.lng]:null}
+var mini,layer;
+function drawMap(){var el=d.getElementById('uec-mini'),a=ll('Pickup'),b=ll('Dropoff');if(!window.L||!(a||b)){el.style.display='none';return}el.style.display='block';if(!mini){mini=L.map(el,{zoomControl:false,attributionControl:true,scrollWheelZoom:false,dragging:false});L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'\u00a9 OpenStreetMap'}).addTo(mini);layer=L.layerGroup().addTo(mini)}layer.clearLayers();var ic=function(c){return L.divIcon({className:'',html:'<div class="uec-pin '+c+'"></div>',iconSize:[18,18],iconAnchor:[9,9]})};if(a)L.marker(a,{icon:ic('uec-pin--hit')}).addTo(layer);if(b)L.marker(b,{icon:ic('')}).addTo(layer);if(both(a,b)){L.polyline([a,b],{color:'#c9a045',weight:3,dashArray:'6 8'}).addTo(layer);mini.fitBounds([a,b],{padding:[26,26]})}else{mini.setView(a||b,12)}setTimeout(function(){mini.invalidateSize()},60)}
+function row(k,v){if(!v)return;var dt=d.createElement('dt');dt.textContent=k;var dd=d.createElement('dd');dd.textContent=v;var w=d.createElement('div');w.appendChild(dt);w.appendChild(dd);dl.appendChild(w)}
+function sum(){dl.innerHTML='';var t=chk('Trip');row('Journey type',t);row('Pick-up',q('Pickup').value||'Not set yet');row('Drop-off',q('Dropoff').value);var a=ll('Pickup'),b=ll('Dropoff');if(both(a,b))row('Direct distance','About '+Math.round(uecMiles(a,b))+' miles');row('Date and time',[q('Date').value.split('-').reverse().join('/'),q('Time').value].filter(Boolean).join(' at '));if(t==='Return')row('Return',[q('Return date').value.split('-').reverse().join('/'),q('Return time').value].filter(Boolean).join(' at '));if(t==='By the hour')row('Hours',q('Hours').value);row('Vehicle',chk('Vehicle'));row('Passengers',q('Passengers').value);drawMap()}
+function show(){steps.forEach(function(el,i){el.classList.toggle('on',i===s)});prog.forEach(function(el,i){el.classList.toggle('on',s>=i)});back.hidden=s===0;next.textContent=s===2?'Send booking enquiry':'Continue';err.classList.remove('on');sum()}
+function valid(){var bad=null;steps[s].querySelectorAll('input,select,textarea').forEach(function(el){if(!(bad||!el.required||el.closest('[hidden]')||el.value.trim()))bad=el});if(bad){err.textContent='Please complete: '+bad.getAttribute('aria-label');err.classList.add('on');bad.focus();return false}return true}
+function send(){var t='Booking enquiry - UK Elegant Chauffeurs\n';new FormData(f).forEach(function(v,k){var el=f.querySelector('[name="'+k+'"]');var hid=el?el.closest('[hidden]'):null;if(!(!v||hid))t+=k+': '+v+'\n'});var a=ll('Pickup'),b=ll('Dropoff');if(both(a,b))t+='Direct distance: about '+Math.round(uecMiles(a,b))+' miles\n';window.open('https://wa.me/447593863743?text='+encodeURIComponent(t),'_blank');d.getElementById('uec-done').hidden=false}
+next.addEventListener('click',function(){if(!valid())return;if(2>s){s++;show();f.scrollIntoView({behavior:'smooth',block:'start'})}else send()});
+back.addEventListener('click',function(){if(s>0){s--;show()}});
+f.addEventListener('submit',function(e){e.preventDefault()});
+f.addEventListener('input',sum);f.addEventListener('change',function(){trip();sum()});f.addEventListener('uec:pick',sum);
+trip();show();
+});</script>
+
+
+
+<section class="uec uec-sec"><div class="uec-wrap"><div class="uec-head uec-center"><p class="uec-eyebrow">Contact</p><h2 class="uec-h2">Speak to <em>UK Elegant Chauffeurs</em></h2></div><div class="uec-withfig"><figure class="uec-frame uec-frame--sm"><img decoding="async" src="{% static 'website/uploads/uec-new-10-contact-booking.jpg' %}" alt="Laptop showing the Book Your Chauffeur form" loading="lazy"></figure><div class="uec-grid"><a class="uec-card" href="tel:+447593863743"><span class="uec-ico" style="margin-bottom:18px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><h3 class="uec-h3">Call us</h3><p>+44 7593 863743<br>The quickest way to book or ask a question.</p><span class="uec-more">Call now &rarr;</span></a><a class="uec-card" href="/areas/"><span class="uec-ico" style="margin-bottom:18px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.500-5a2 2 0 0 1 2-1.500h7a2 2 0 0 1 2 1.500L19 16M4 16h16v3H4zM7 19v2M17 19v2"/></svg></span><h3 class="uec-h3">Where we cover</h3><p>London, the surrounding areas and long-distance journeys across the UK.</p><span class="uec-more">Check your postcode &rarr;</span></a></div></div>
+</div></section>
+
+
+
+<style>
+#uec-price{margin:18px 0 6px;padding:16px 18px;border:1px solid rgba(201,160,69,.65);border-radius:14px;background:rgba(201,160,69,.09)}
+#uec-price small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+#uec-price strong{display:block;font-size:34px;line-height:1.15;color:#c9a045;margin:4px 0}
+#uec-price span{display:block;font-size:13px;opacity:.9}
+#uec-price em{display:block;font-style:normal;font-size:12px;opacity:.7;margin-top:8px}
+.uec-vp{display:block;margin-top:4px;color:#b8892b;font-weight:700;font-size:15px}
+.uec-eco-ic{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/10;background:#15120c;color:#c9a045}
+.uec-eco-ic svg{width:64%;height:auto}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+var d=document,f=d.getElementById('uec-wiz');if(!f)return;
+var R={"Mercedes-Benz E Class":{"min":65,"base":25,"t":[[20,3.5],[60,2.9],[120,2.2],[1000000000,1.8]],"hr":60,"day":460,"xm":2.5},"Mercedes-Benz S Class":{"min":95,"base":50,"t":[[20,5],[60,4],[120,3],[1000000000,2.5]],"hr":75,"day":580,"xm":3.5},"Mercedes-Benz V Class":{"min":95,"base":50,"t":[[20,5],[60,4],[120,3.1],[1000000000,2.6]],"hr":70,"day":540,"xm":3.5},"Mercedes-Benz Jet Class":{"min":110,"base":0,"t":[[1000000000,11.5]],"hr":110,"day":880,"xm":11.5},"Mercedes-Benz Sprinter 15 Seater":{"min":125,"base":0,"t":[[1000000000,15]],"hr":125,"day":1000,"xm":15},"Rolls-Royce Cullinan":{"min":400,"base":0,"t":[[1000000000,40]],"hr":400,"day":3200,"xm":40},"Rolls-Royce Phantom":{"min":400,"base":0,"t":[[1000000000,40]],"hr":400,"day":3200,"xm":40},"Rolls-Royce Ghost":{"min":400,"base":0,"t":[[1000000000,40]],"hr":400,"day":3200,"xm":40},"Bentley":{"min":375,"base":0,"t":[[1000000000,35.5]],"hr":375,"day":3000,"xm":35.5}};
+var AIR=/airport|\((LHR|LGW|STN|LTN|LCY|SEN)\)/i;
+function q(n){return f.elements[n]}
+function chk(n){var e=f.querySelector('input[name="'+n+'"]:checked');return e?e.value:''}
+function gbp(n){return '£'+Math.round(n)}
+function up5(n){return Math.ceil(n/5)*5}
+function ll(n){var e=q(n);return e?(e.dataset.lat?[parseFloat(e.dataset.lat),parseFloat(e.dataset.lng)]:null):null}
+function hav(a,b){var r=3958.8,t=Math.PI/180,x=Math.sin((b[0]-a[0])*t/2),y=Math.sin((b[1]-a[1])*t/2),z=x*x+Math.cos(a[0]*t)*Math.cos(b[0]*t)*y*y;return 2*r*Math.asin(Math.sqrt(z))}
+function fare(v,m){var r=R[v],p=r.base,prev=0;for(var i=0;i<r.t.length;i++){var t=r.t[i],seg=Math.min(m,t[0])-prev;if(seg>0){p+=seg*t[1];prev=t[0]}if(m<=t[0])break}return Math.max(r.min,p)}
+function hrs(){var e=q('Hours');return e?(parseInt(e.value,10)||3):3}
+function hourPrice(v,h){var r=R[v];return up5(h>=8?r.day+(h-8)*r.hr:h*r.hr)}
+var cache={},asked={},last='';
+function road(key,a,b){if(asked[key])return;asked[key]=1;fetch('https://router.project-osrm.org/route/v1/driving/'+a[1]+','+a[0]+';'+b[1]+','+b[0]+'?overview=false').then(function(r){return r.json()}).then(function(j){var rt=(j||{}).routes;if((rt||[])[0]){cache[key]=rt[0].distance/1609.344;last=''}}).catch(function(){})}
+var dl=d.getElementById('uec-dl'),box=d.createElement('div');box.id='uec-price';box.style.display='none';if(dl){if(dl.parentNode)dl.parentNode.insertBefore(box,dl.nextSibling)}
+var hid=d.createElement('input');hid.type='hidden';hid.name='Estimated price';f.appendChild(hid);
+var vehs=[].slice.call(f.querySelectorAll('input[name="Vehicle"]'));
+function badge(v,txt){vehs.forEach(function(i){if(i.value!==v)return;var lab=f.querySelector('label[for="'+i.id+'"]');if(!lab)return;var s=lab.querySelector('span:last-child');if(!s)return;var b=s.querySelector('.uec-vp');if(!b){b=d.createElement('b');b.className='uec-vp';s.appendChild(b)}b.textContent=txt})}
+function update(){
+var trip=chk('Trip'),v=chk('Vehicle')||'Mercedes-Benz E Class',hourly=trip.indexOf('hour')>-1,ret=trip.indexOf('Return')>-1;
+var a=ll('Pickup'),b=ll('Dropoff'),h=hrs(),res={},detail='',note='',miles=null;
+var air=(AIR.test(q('Pickup').value)?1:0)+(AIR.test(q('Dropoff').value)?1:0);
+if(hourly){Object.keys(R).forEach(function(k){res[k]=hourPrice(k,h)});detail=h+' hours, includes '+(h*10)+' miles. Extra miles '+String.fromCharCode(163)+R[v].xm.toFixed(2)+' per mile.';note='Minimum hire 3 hours. Fuel, driver and waiting time are included.'}
+else if(a?!!b:false){var key=a+'|'+b;miles=cache[key];var approx=false;if(!miles){miles=hav(a,b)*1.3;approx=true;road(key,a,b)}
+var hh=parseInt(((q('Time')||{}).value||'').split(':')[0],10),night=isNaN(hh)?false:(hh>=23||hh<5);
+Object.keys(R).forEach(function(k){var p=fare(k,miles)+air*10;if(night)p*=1.1;if(ret)p=p*2*0.95;res[k]=up5(p)});
+detail=(ret?'Return journey. ':'')+'About '+Math.round(miles)+' road miles'+(approx?' (estimating)':'')+(air?', airport fee included':'')+(night?', night rate (11pm to 5am) included':'')+'.';
+note='Estimate only. We confirm your final price personally. Congestion Charge, tolls and parking are added at cost where they apply.'}
+Object.keys(R).forEach(function(k){badge(k,res[k]?gbp(res[k]):'')});
+if(res[v]){box.style.display='block';box.innerHTML='<small>Estimated price</small><strong>'+gbp(res[v])+'</strong><span>'+detail+'</span><em>'+note+'</em>';hid.value=gbp(res[v])+' ('+detail+')'}
+else{box.style.display='none';box.innerHTML='';hid.value=''}
+}
+function tick(){var k=[chk('Trip'),chk('Vehicle'),(q('Pickup')||{}).value,(q('Dropoff')||{}).value,(ll('Pickup')||'')+'',(ll('Dropoff')||'')+'',(q('Hours')||{}).value,(q('Time')||{}).value].join('|');if(k!==last){last=k;update()}}
+f.addEventListener('change',tick);f.addEventListener('input',tick);f.addEventListener('click',function(){setTimeout(tick,60)});
+setInterval(tick,500);tick();
+});
+</script>
+
+
+
+<style>.uec-wizhead{display:flex;align-items:center;gap:14px;padding-bottom:18px;margin-bottom:22px;border-bottom:1px solid #ececf0}.uec-wizhead img{height:50px;width:auto;background:#0b0b0d;border-radius:12px;padding:8px 14px}.uec-wizhead b{display:block;font:600 1.2rem/1.2 var(--hd)}.uec-wizhead small{display:block;font:400 .86rem/1.35 var(--bd);color:#62626c;margin-top:2px}.uec-prog i{display:block!important;font-style:normal}.uec-seg small{display:block;font-size:.66rem;font-weight:500;opacity:.8;margin-top:4px}.uec-seg label{line-height:1.1}.uec-hnote{background:rgba(201,160,69,.1);border:1px solid rgba(201,160,69,.5);border-radius:12px;padding:10px 14px;font:500 .86rem/1.45 var(--bd);margin:0 0 12px}.uec-hp{position:absolute;left:-9999px;opacity:0}@media(max-width:560px){.uec-prog span{font-size:.74rem;gap:6px}.uec-prog b{width:22px;height:22px}.uec-wizhead img{height:42px}}</style>
+<script>document.addEventListener('DOMContentLoaded',function(){var d=document,f=d.getElementById('uec-wiz');if(!f)return;
+var EP='{% url 'website:enquiry' %}',WA='https://wa.me/447593863743';
+var hd=d.createElement('div');hd.className='uec-wizhead';hd.innerHTML='<img decoding="async" src="{% static 'website/uploads/uec-logo-gold.png' %}" alt="UK Elegant Chauffeurs"><div><b>Book your chauffeur</b><small>3 quick steps. Free quote, no payment online.</small></div>';f.insertBefore(hd,f.firstChild);
+function lab(id,t){var l=f.querySelector('label[for="'+id+'"]');if(l)l.innerHTML=t}
+lab('wt1','One way');lab('wt2','Return');lab('wt3','By the hour<small>Minimum 3 hours</small>');
+function fl(n,t){var e=f.elements[n];if(e&&e.parentNode){var l=e.parentNode.querySelector('label');if(l)l.textContent=t}}
+fl('Hours','How many hours? (minimum 3)');fl('Pickup','Pick-up address');fl('Dropoff','Drop-off address');fl('Time','Pick-up time');fl('Name','Your full name');fl('Phone','Mobile number');fl('Email','Email address');fl('Notes','Anything else we should know? (optional)');
+f.elements.Email.required=true;
+var hn=d.createElement('p');hn.className='uec-hnote';hn.textContent='Hourly hire: choose how many hours and your total price shows below. Fuel, chauffeur and waiting time are included.';var hr=d.getElementById('uec-hrs');if(hr)hr.insertBefore(hn,hr.firstChild);
+var hp=d.createElement('input');hp.type='text';hp.name='website';hp.className='uec-hp';hp.tabIndex=-1;hp.setAttribute('autocomplete','off');hp.setAttribute('aria-hidden','true');f.appendChild(hp);
+var pb=d.getElementById('uec-price'),er0=d.getElementById('uec-err');if(pb&&er0)f.insertBefore(pb,er0);
+var nt=f.querySelector('.uec-book-note');if(nt)nt.textContent='Free, no obligation quote. No payment is taken online. We confirm your final price by email or phone.';
+var dn=d.getElementById('uec-done');if(dn)dn.style.display='none';
+function ok(){f.querySelectorAll('.uec-step,.uec-wiznav,.uec-prog,.uec-book-note,#uec-price,#uec-err').forEach(function(el){el.style.display='none'});dn.style.display='block';dn.hidden=false;dn.innerHTML='<b>Thank you, your enquiry has been sent.</b>We will reply by email or phone with your quote. If it is urgent, call us on +44 7593 863743.';f.scrollIntoView({behavior:'smooth',block:'start'})}
+f.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('#uec-next'):null;var st=f.querySelectorAll('.uec-step')[2];if(!b||!st.classList.contains('on'))return;
+e.stopPropagation();e.preventDefault();
+var er=d.getElementById('uec-err'),bad=null;st.querySelectorAll('input,textarea').forEach(function(el){if(!bad&&el.required&&!el.value.trim())bad=el});
+if(!bad&&!/^\S+@\S+\.\S+$/.test(f.elements.Email.value.trim()))bad=f.elements.Email;
+if(bad){er.textContent='Please check: '+bad.getAttribute('aria-label');er.classList.add('on');bad.focus();return}
+er.classList.remove('on');b.disabled=true;b.textContent='Sending...';
+var o={};new FormData(f).forEach(function(v,k){var el=f.elements[k];if(v&&!(el&&el.closest&&el.closest('[hidden]')))o[k]=v});
+fetch(EP,{method:'POST',headers:{'Content-Type':'application/json','X-CSRFToken':'{{ csrf_token }}'},body:JSON.stringify(o)}).then(function(r){return r.json().then(function(j){return r.ok&&j&&j.ok},function(){return false})}).then(function(g){if(g)ok();else throw 0}).catch(function(){b.disabled=false;b.textContent='Send booking enquiry';er.innerHTML='Sorry, we could not send your enquiry. Please call +44 7593 863743 or <a href="'+WA+'" target="_blank" rel="noopener">message us on WhatsApp</a>.';er.classList.add('on')})},true);
+});</script>
+
+
+
+<script>document.addEventListener('DOMContentLoaded',function(){var d=document,f=d.getElementById('uec-wiz');if(!f)return;var n=d.querySelector('.uec-hnote'),dr=f.elements.Dropoff,dl=dr.parentNode.querySelector('label');
+function t(){var h=f.querySelector('input[name="Trip"]:checked').value==='By the hour';dl.textContent=h?'Final drop-off (optional)':'Drop-off address';dr.placeholder=h?'Leave blank if you will tell the chauffeur on the day':'e.g. N13, Heathrow, Mayfair';if(n)n.textContent='Hourly hire: choose how many hours and your total shows below. It is priced for the car you pick in the next step (E Class until then). Fuel, chauffeur and waiting time are included.'}
+f.addEventListener('change',t);t()});</script>
+</div>
+{% endblock %}
+{% block scripts %}<script>
+(function(){var f=document.getElementById("uec-wiz");if(!f)return;
+var pr=document.getElementById("uec-price"),dl=document.getElementById("uec-dl"),dn=document.getElementById("uec-done");
+var box=document.createElement("div");box.id="uec-sumprice";
+box.style.cssText="margin-top:14px;padding:14px 16px;border:1px solid #c9a045;border-radius:12px;background:rgba(201,160,69,.14);display:none";
+if(dl&&dl.parentNode)dl.parentNode.insertBefore(box,dl.nextSibling);
+function pv(){var p0=document.getElementById("uec-price");var s=p0?p0.querySelector("strong"):null;return s?s.textContent.trim():"";}
+function mk(t,css,txt){var e=document.createElement(t);e.style.cssText=css;e.textContent=txt;return e;}
+function sync(){var p=pv();box.textContent="";if(!p){box.style.display="none";return;}
+box.appendChild(mk("div","font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#d9b866","Estimated price"));
+box.appendChild(mk("div","font-size:28px;font-weight:700;color:#fff;margin-top:2px",p));
+box.appendChild(mk("div","font-size:11px;color:#bbb;margin-top:2px","Final price confirmed by our team"));
+box.style.display="block";}
+if(pr)new MutationObserver(sync).observe(pr,{childList:true,subtree:true,characterData:true});
+sync();setInterval(sync,400);
+var done=false;
+function decorate(){if(done||!dn||dn.style.display!=="block")return;done=true;
+var e=function(n){return f.elements[n]?f.elements[n].value:"";};
+var w=document.createElement("div");w.style.cssText="margin-top:18px;text-align:left;padding:16px 18px;border:1px solid #d9b866;border-radius:12px;background:#fbf5e6;color:#1c1c1c;font-size:14px;line-height:1.7";
+var rows=[["Journey",e("Trip")],["Pick-up",e("Pickup")],["Drop-off",e("Dropoff")],["Date",e("Date")],["Time",e("Time")],["Vehicle",e("Vehicle")],["Estimated price",pv()]];
+rows.forEach(function(r){if(!r[1])return;var d=document.createElement("div");var b=document.createElement("b");b.textContent=r[0]+": ";d.appendChild(b);d.appendChild(document.createTextNode(r[1]));w.appendChild(d);});
+var em=e("Email");if(em){w.appendChild(mk("div","margin-top:10px;font-size:13px;color:#6b6b6b","A confirmation email has been sent to "+em+". If you cannot see it, please check your spam folder."));}
+dn.appendChild(w);}
+if(dn)new MutationObserver(decorate).observe(dn,{attributes:true,childList:true,attributeFilter:["style","hidden"]});
+/* uec_vehicle_required */
+f.querySelectorAll('input[name="Vehicle"]').forEach(function(r){r.checked=false;});
+var qv="";try{var q0=JSON.parse(sessionStorage.getItem("uecBook")||"null");qv=(q0&&q0.Vehicle)||"";}catch(x){}
+window.addEventListener("load",function(){if(qv)return;f.querySelectorAll('input[name="Vehicle"]').forEach(function(r){r.checked=false;});f.dispatchEvent(new Event("change",{bubbles:true}));});
+document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("#uec-next"):null;if(!b)return;var st=f.querySelectorAll(".uec-step");if(!st[1]||!st[1].classList.contains("on"))return;if(f.querySelector('input[name="Vehicle"]:checked'))return;e.stopImmediatePropagation();e.preventDefault();var er=document.getElementById("uec-err");if(er){er.textContent="Please choose a vehicle to continue.";er.classList.add("on");}st[1].scrollIntoView({behavior:"smooth",block:"start"});},true);
+f.addEventListener("change",function(e){if(e.target&&e.target.name==="Vehicle"){var er=document.getElementById("uec-err");if(er&&er.textContent==="Please choose a vehicle to continue.")er.classList.remove("on");}});
+/* uec_no_economy */
+function noEco(){f.querySelectorAll('input[name="Vehicle"]').forEach(function(r){if(/economy/i.test(r.value)){var l=f.querySelector('label[for="'+r.id+'"]');if(l)l.remove();r.remove();}});}
+noEco();window.addEventListener("load",noEco);
+/* uec_time_select: hour and minute dropdowns for pickup time */
+(function(){var st=document.createElement("style");st.textContent=".uec-tsel{display:flex;align-items:center;gap:6px;width:100%}.uec-tsel select{flex:1;min-width:0;border:0;background:transparent;padding:2px 0;outline:0;cursor:pointer}.uec-tsel span{opacity:.6}";document.head.appendChild(st);})();
+function mkTime(inp,lt){if(!inp||inp.dataset.uecT)return;inp.dataset.uecT="1";
+var w=inp.parentNode,cs=getComputedStyle(inp);var box=document.createElement("div");box.className="uec-tsel";box.style.font=cs.font;box.style.color=cs.color;
+var hh=document.createElement("select"),mm=document.createElement("select");
+[hh,mm].forEach(function(s){s.style.font="inherit";s.style.color="inherit";});
+hh.setAttribute("aria-label",lt+" hour");mm.setAttribute("aria-label",lt+" minutes");
+function opt(s,val,t){var o=document.createElement("option");o.value=val;o.textContent=t;s.appendChild(o);}
+opt(hh,"","HH");opt(mm,"","MM");
+for(var h=0;h<24;h++){var hs=(h<10?"0":"")+h;opt(hh,hs,hs);}
+for(var m=0;m<60;m+=5){var ms=(m<10?"0":"")+m;opt(mm,ms,ms);}
+var sep=document.createElement("span");sep.textContent=":";
+box.appendChild(hh);box.appendChild(sep);box.appendChild(mm);
+["padding","border","borderRadius","background","boxShadow","boxSizing","minHeight","height"].forEach(function(k){box.style[k]=cs[k];});box.style.width="100%";inp.style.display="none";w.appendChild(box);
+function push(){if(hh.value&&!mm.value)mm.value="00";inp.value=hh.value?hh.value+":"+mm.value:"";inp.dispatchEvent(new Event("input",{bubbles:true}));inp.dispatchEvent(new Event("change",{bubbles:true}));}
+hh.addEventListener("change",push);mm.addEventListener("change",push);
+inp._uecPull=function(){var x=/^(\d\d):(\d\d)/.exec(inp.value||"");if(!x){hh.value="";mm.value="";return;}hh.value=x[1];var has=false;for(var i=0;i<mm.options.length;i++){if(mm.options[i].value===x[2])has=true;}if(!has)opt(mm,x[2],x[2]);mm.value=x[2];};}
+mkTime(f.elements["Time"],"Pickup time");mkTime(f.elements["Return time"],"Return time");
+window.addEventListener("load",function(){var l1=f.elements["Date"]&&f.elements["Date"].parentNode.querySelector("label");if(l1)l1.textContent="Pickup date";var l2=f.elements["Time"]&&f.elements["Time"].parentNode.querySelector("label");if(l2)l2.textContent="Pickup time";["Time","Return time"].forEach(function(n){var e=f.elements[n];if(e&&e._uecPull)e._uecPull();});});
+/* uec_notice_4h: pickup must be at least 4 hours from now (London time) */
+function lonNow(){var s=new Date().toLocaleString("sv-SE",{timeZone:"Europe/London"});var m=/(\d+)-(\d+)-(\d+)[ T](\d+):(\d+)/.exec(s);return m?Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5]):0;}
+function tooSoon(){var d=f.elements["Date"].value,t=f.elements["Time"].value;if(!d||!t)return false;var a=/^(\d+)-(\d+)-(\d+)$/.exec(d),b=/^(\d+):(\d+)/.exec(t);if(!a||!b)return false;return Date.UTC(+a[1],+a[2]-1,+a[3],+b[1],+b[2])<lonNow()+4*3600000;}
+var nt=document.createElement("div");nt.id="uec-notice4";nt.setAttribute("role","alert");nt.style.cssText="display:none;color:#c0392b;font-size:13px;margin:8px 2px 0;line-height:1.4";nt.textContent="Bookings need at least 4 hours' notice. Please choose a later pickup time.";
+var nrow=f.elements["Date"].parentNode.parentNode;nrow.parentNode.insertBefore(nt,nrow.nextSibling);
+function chk4(){var bad=tooSoon();nt.style.display=bad?"block":"none";return bad;}
+["change","input"].forEach(function(ev){f.addEventListener(ev,function(e){if(e.target&&(e.target.name==="Date"||e.target.name==="Time"))chk4();});});
+document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("#uec-next"):null;if(!b)return;var st=f.querySelectorAll(".uec-step");if(!st[0]||!st[0].classList.contains("on"))return;if(chk4()){e.stopImmediatePropagation();e.preventDefault();nt.scrollIntoView({behavior:"smooth",block:"center"});}},true);
+window.addEventListener("load",chk4);
+/* uec_no_service: remove the Type of journey field */
+function noSvc(){var s=f.elements["Service"];if(!s)return;var w=s.closest(".uec-f")||s.parentNode;w.hidden=true;w.style.display="none";s.disabled=true;}
+noSvc();window.addEventListener("load",noSvc);
+/* uec_geo_guard: step 1 needs coordinates so the price always calculates */
+document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("#uec-next"):null;if(!b)return;var st=f.querySelectorAll(".uec-step");if(!st[0]||!st[0].classList.contains("on"))return;
+var c=f.querySelector('input[name="Trip"]:checked'),isH=!!c&&c.value.toLowerCase().indexOf("hour")>-1;
+var need=[f.elements["Pickup"]];if(!isH)need.push(f.elements["Dropoff"]);
+var miss=need.filter(function(x){return x&&!x.dataset.lat;});if(!miss.length)return;
+e.stopImmediatePropagation();e.preventDefault();
+var er=document.getElementById("uec-err");
+if(miss.some(function(x){return !x.value.trim();})){if(er){er.textContent="Please enter your pick-up"+(isH?"":" and drop-off")+" address.";er.classList.add("on");}return;}
+if(er){er.textContent="Checking your addresses...";er.classList.add("on");}
+Promise.all(miss.map(function(x){return window.uecGeocode(x);})).then(function(){var still=need.some(function(x){return x&&!x.dataset.lat;});if(still){if(er){er.textContent="We could not find that address. Please choose it from the suggestions list.";er.classList.add("on");}}else{if(er)er.classList.remove("on");b.click();}});
+},true);
+})();
+</script>{% endblock %}
