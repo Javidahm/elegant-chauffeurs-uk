@@ -47,6 +47,8 @@ def enquiry(request):
     missing = [k for k in ("name", "phone", "email", "pickup") if not values[k]]
     if missing or "@" not in values["email"]:
         return JsonResponse({"ok": False, "error": "missing", "fields": missing}, status=400)
+    if data.get("Terms accepted") != "yes":
+        return JsonResponse({"ok": False, "error": "terms_required"}, status=400)
 
     e = Enquiry.objects.create(data=data, **values)
 

@@ -334,6 +334,15 @@ body{background:#fff;color:#141417;font-family:var(--bd);font-size:17px;line-hei
 .uec-wiznav{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
 .uec-err{color:#b3261e;font-size:.88rem;margin:6px 0 0;display:none}
 .uec-err.on{display:block}
+.uec-legal{max-width:900px}
+.uec-legal h2{font:600 1.45rem/1.25 var(--hd);margin:2.2em 0 .65em}
+.uec-legal p,.uec-legal li{color:var(--mute);line-height:1.75}
+.uec-legal ul{padding-left:1.4em;margin:0 0 1.2em}
+.uec-legal a{text-decoration:underline!important;text-underline-offset:3px}
+.uec-terms-consent{margin-top:18px;font-size:.9rem;line-height:1.6}
+.uec-terms-consent label{display:flex;align-items:flex-start;gap:10px}
+.uec-terms-consent input{margin-top:.35em}
+.uec-terms-consent a{color:var(--acc);text-decoration:underline}
 .uec-sum{background:#0b0b0d;color:#fff;border-radius:28px;padding:28px;position:sticky;top:140px}
 .uec-sum h3{font:600 1.2rem/1.2 var(--hd);margin:0 0 16px;color:#fff}
 .uec-sum dl{margin:0;display:grid;gap:12px}

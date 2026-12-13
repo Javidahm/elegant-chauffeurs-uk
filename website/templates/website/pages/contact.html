@@ -28,6 +28,7 @@
 <div class="uec-f2"><div class="uec-f"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><label>Full name</label><input name="Name" required autocomplete="name" aria-label="Full name"></div><div class="uec-f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><label>Phone number</label><input name="Phone" type="tel" required autocomplete="tel" aria-label="Phone number"></div></div>
 <div class="uec-f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v12l-4 4H5z"/><path d="M9 9h6M9 13h4"/></svg><label>Email (optional)</label><input name="Email" type="email" autocomplete="email" aria-label="Email"></div>
 <div class="uec-f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v12l-4 4H5z"/><path d="M9 9h6M9 13h4"/></svg><label>Anything else we should know? (optional)</label><textarea name="Notes" aria-label="Notes"></textarea></div>
+<div class="uec-terms-consent"><label><input type="checkbox" name="Terms accepted" value="yes" aria-label="Agree to the Terms and Conditions" required> I have read and agree to the <a href="/terms-and-conditions/" target="_blank" rel="noopener">Terms &amp; Conditions</a>.</label></div>
 </div>
 <p class="uec-err" id="uec-err" role="alert"></p>
 <div class="uec-wiznav"><button type="button" class="uec-btn uec-btn--ghost" id="uec-back" hidden>Back</button><button type="button" class="uec-btn" id="uec-next" style="margin-left:auto">Continue</button></div>
@@ -48,7 +49,7 @@ function drawMap(){var el=d.getElementById('uec-mini'),a=ll('Pickup'),b=ll('Drop
 function row(k,v){if(!v)return;var dt=d.createElement('dt');dt.textContent=k;var dd=d.createElement('dd');dd.textContent=v;var w=d.createElement('div');w.appendChild(dt);w.appendChild(dd);dl.appendChild(w)}
 function sum(){dl.innerHTML='';var t=chk('Trip');row('Journey type',t);row('Pick-up',q('Pickup').value||'Not set yet');row('Drop-off',q('Dropoff').value);var a=ll('Pickup'),b=ll('Dropoff');if(both(a,b))row('Direct distance','About '+Math.round(uecMiles(a,b))+' miles');row('Date and time',[q('Date').value.split('-').reverse().join('/'),q('Time').value].filter(Boolean).join(' at '));if(t==='Return')row('Return',[q('Return date').value.split('-').reverse().join('/'),q('Return time').value].filter(Boolean).join(' at '));if(t==='By the hour')row('Hours',q('Hours').value);row('Vehicle',chk('Vehicle'));row('Passengers',q('Passengers').value);drawMap()}
 function show(){steps.forEach(function(el,i){el.classList.toggle('on',i===s)});prog.forEach(function(el,i){el.classList.toggle('on',s>=i)});back.hidden=s===0;next.textContent=s===2?'Send booking enquiry':'Continue';err.classList.remove('on');sum()}
-function valid(){var bad=null;steps[s].querySelectorAll('input,select,textarea').forEach(function(el){if(!(bad||!el.required||el.closest('[hidden]')||el.value.trim()))bad=el});if(bad){err.textContent='Please complete: '+bad.getAttribute('aria-label');err.classList.add('on');bad.focus();return false}return true}
+function valid(){var bad=null;steps[s].querySelectorAll('input,select,textarea').forEach(function(el){if(!(bad||!el.required||el.closest('[hidden]')||(el.type==='checkbox'?!el.checked:el.value.trim())))bad=el});if(bad){err.textContent='Please complete: '+bad.getAttribute('aria-label');err.classList.add('on');bad.focus();return false}return true}
 function send(){var t='Booking enquiry - UK Elegant Chauffeurs\n';new FormData(f).forEach(function(v,k){var el=f.querySelector('[name="'+k+'"]');var hid=el?el.closest('[hidden]'):null;if(!(!v||hid))t+=k+': '+v+'\n'});var a=ll('Pickup'),b=ll('Dropoff');if(both(a,b))t+='Direct distance: about '+Math.round(uecMiles(a,b))+' miles\n';window.open('https://wa.me/447593863743?text='+encodeURIComponent(t),'_blank');d.getElementById('uec-done').hidden=false}
 next.addEventListener('click',function(){if(!valid())return;if(2>s){s++;show();f.scrollIntoView({behavior:'smooth',block:'start'})}else send()});
 back.addEventListener('click',function(){if(s>0){s--;show()}});
@@ -134,6 +135,7 @@ function ok(){f.querySelectorAll('.uec-step,.uec-wiznav,.uec-prog,.uec-book-note
 f.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('#uec-next'):null;var st=f.querySelectorAll('.uec-step')[2];if(!b||!st.classList.contains('on'))return;
 e.stopPropagation();e.preventDefault();
 var er=d.getElementById('uec-err'),bad=null;st.querySelectorAll('input,textarea').forEach(function(el){if(!bad&&el.required&&!el.value.trim())bad=el});
+if(!bad&&!f.elements['Terms accepted'].checked)bad=f.elements['Terms accepted'];
 if(!bad&&!/^\S+@\S+\.\S+$/.test(f.elements.Email.value.trim()))bad=f.elements.Email;
 if(bad){er.textContent='Please check: '+bad.getAttribute('aria-label');er.classList.add('on');bad.focus();return}
 er.classList.remove('on');b.disabled=true;b.textContent='Sending...';

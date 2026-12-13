@@ -51,5 +51,6 @@ python manage.py test website
 ## Vor dem Livegang
 
 * `.env`: `DJANGO_DEBUG=0`, eigener `DJANGO_SECRET_KEY`, Domain in `DJANGO_ALLOWED_HOSTS`
-* SMTP-Daten und `BOOKING_NOTIFY_EMAIL` eintragen
-* `python manage.py collectstatic` und Betrieb hinter gunicorn + nginx (oder ähnlich)
+* Für MySQL `DB_ENGINE=mysql` setzen und `DB_NAME`, `DB_USER`, `DB_PASSWORD` sowie `DB_HOST` eintragen. `DB_PORT` ist standardmäßig `3306`. Lokal bleibt SQLite der Standard.
+* Für E-Mail SMTP-Host, Port, Benutzername und Passwort eintragen. `EMAIL_USE_TLS=1` verwendet STARTTLS; für SSL `EMAIL_USE_SSL=1` setzen und TLS deaktivieren. Beide Optionen dürfen nicht gleichzeitig aktiv sein. `BOOKING_NOTIFY_EMAIL` ist die Büro-Adresse für neue Anfragen. Ohne `EMAIL_HOST` werden E-Mails nur in der Konsole ausgegeben.
+* Auf PythonAnywhere `mysqlclient` installieren, die MySQL-Zugangsdaten sicher in `.env` auf dem Server hinterlegen und anschließend `python manage.py migrate` sowie `python manage.py collectstatic` ausführen. Die Zugangsdaten nicht ins Git-Repository committen.

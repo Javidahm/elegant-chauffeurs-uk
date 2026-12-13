@@ -21,6 +21,8 @@ PAGES = [
     ("faqs/", "faqs"),
     ("about/", "about"),
     ("blog/", "blog"),
+    ("terms-and-conditions/", "terms-and-conditions"),
+    ("privacy-policy/", "privacy-policy"),
     ("2026/11/12/christmas-in-london-by-chauffeur/", "post-christmas-in-london-by-chauffeur"),
 ]
 
