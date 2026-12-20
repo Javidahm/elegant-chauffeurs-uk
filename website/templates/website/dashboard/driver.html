@@ -1,0 +1,77 @@
+{% extends "website/dashboard/base.html" %}
+{% block dashboard_title %}{{ page_title|default:"My dashboard" }}{% endblock %}
+{% block dashboard_content %}
+{% if not page_view %}
+  {% if pending_offer_count %}
+  <section class="uec-dashboard-panel">
+    <div class="uec-dashboard-section-head"><div><h2>Booking requests</h2><p>You have {{ pending_offer_count }} request{% if pending_offer_count != 1 %}s{% endif %} awaiting your response.</p></div><a class="uec-btn" href="{% url 'website:driver_booking_offers' %}">Review requests</a></div>
+  </section>
+  {% endif %}
+  <section class="uec-dashboard-stats">
+    <a class="uec-dashboard-stat" href="{% url 'website:driver_upcoming_bookings' %}"><span>Upcoming jobs</span><strong>{{ upcoming_count }}</strong><small>View and update your assigned work</small></a>
+    <a class="uec-dashboard-stat" href="{% url 'website:driver_completed_bookings' %}"><span>Completed jobs</span><strong>{{ completed_count }}</strong><small>History and PDF export</small></a>
+  </section>
+  <section class="uec-dashboard-panel">
+    <div class="uec-dashboard-section-head"><div><h2>Recent activity</h2><p>Your latest assigned jobs.</p></div><a class="uec-btn" href="{% url 'website:driver_upcoming_bookings' %}">View upcoming jobs</a></div>
+    <div class="uec-dashboard-table-wrap"><table class="uec-dashboard-table">
+      <thead><tr><th>Date</th><th>Customer</th><th>Journey</th><th>Status</th></tr></thead>
+      <tbody>{% for booking in recent_bookings %}<tr><td>{{ booking.date }} {{ booking.time }}</td><td>{{ booking.name }}</td><td>{{ booking.pickup }} &rarr; {{ booking.dropoff|default:"Hourly hire" }}</td><td>{{ booking.get_status_display }}</td></tr>{% empty %}<tr><td colspan="4">No jobs assigned to you yet.</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
+{% elif page_view == "offers" %}
+  <section class="uec-dashboard-panel">
+    <p>Accepting a request assigns the booking to you and closes it to the other drivers.</p>
+    <div class="uec-dashboard-jobs">
+      {% for offer in offers %}
+        <article class="uec-dashboard-job">
+          <div class="uec-dashboard-job-head"><div><p class="uec-eyebrow">Booking #{{ offer.enquiry.pk }}</p><h2>{{ offer.enquiry.date }}{% if offer.enquiry.time %} · {{ offer.enquiry.time }}{% endif %}</h2></div><span class="uec-dashboard-status">Awaiting your response</span></div>
+          <p><strong>Customer:</strong> {{ offer.enquiry.name }} · <a href="tel:{{ offer.enquiry.phone }}">{{ offer.enquiry.phone }}</a></p>
+          <p><strong>Pick-up:</strong> {{ offer.enquiry.pickup }}</p>
+          <p><strong>Drop-off:</strong> {{ offer.enquiry.dropoff|default:"Hourly hire" }}</p>
+          <p><strong>Vehicle:</strong> {{ offer.vehicle.make }} {{ offer.vehicle.model }}{% if offer.vehicle.registration %} · {{ offer.vehicle.registration }}{% endif %}</p>
+          {% if offer.enquiry.address_details %}<p><strong>Journey details:</strong> {{ offer.enquiry.address_details }}</p>{% endif %}
+          {% if offer.enquiry.notes %}<p><strong>Customer notes:</strong> {{ offer.enquiry.notes|linebreaksbr }}</p>{% endif %}
+          <div class="uec-dashboard-actions">
+            <form method="post" action="{% url 'website:driver_respond_to_offer' offer.pk 'accept' %}">{% csrf_token %}<button class="uec-btn" type="submit">Accept booking</button></form>
+            <form method="post" action="{% url 'website:driver_respond_to_offer' offer.pk 'decline' %}">{% csrf_token %}<button class="uec-btn uec-btn--ghost" type="submit">Decline</button></form>
+          </div>
+        </article>
+      {% empty %}<p>No booking requests are waiting for your response.</p>{% endfor %}
+    </div>
+  </section>
+{% elif page_view == "upcoming" %}
+  <section class="uec-dashboard-panel">
+    <p>These are your active and upcoming assigned bookings.</p>
+    <div class="uec-dashboard-jobs">
+      {% for booking in bookings %}
+        <article class="uec-dashboard-job">
+          <div class="uec-dashboard-job-head"><div><p class="uec-eyebrow">Booking #{{ booking.pk }}</p><h2>{{ booking.date }}{% if booking.time %} · {{ booking.time }}{% endif %}</h2></div><span class="uec-dashboard-status">{{ booking.get_status_display }}</span></div>
+          <p><strong>Customer:</strong> {{ booking.name }} · <a href="tel:{{ booking.phone }}">{{ booking.phone }}</a></p>
+          <p><strong>Pick-up:</strong> {{ booking.pickup }}</p>
+          <p><strong>Drop-off:</strong> {{ booking.dropoff|default:"Hourly hire" }}</p>
+          <p><strong>Vehicle:</strong> {% if booking.assigned_vehicle %}{{ booking.assigned_vehicle.make }} {{ booking.assigned_vehicle.model }} · {{ booking.assigned_vehicle.registration }}{% else %}{{ booking.vehicle|default:"Not specified" }}{% endif %}</p>
+          {% if booking.address_details %}<p><strong>Journey details:</strong> {{ booking.address_details }}</p>{% endif %}
+          {% if booking.notes %}<p><strong>Customer notes:</strong> {{ booking.notes }}</p>{% endif %}
+          <form method="post" action="{% url 'website:driver_complete_booking' booking.pk %}">
+            {% csrf_token %}<button class="uec-btn" type="submit">Mark as completed</button>
+          </form>
+        </article>
+      {% empty %}<p>No upcoming or active bookings assigned to you.</p>{% endfor %}
+    </div>
+  </section>
+{% else %}
+  <section class="uec-dashboard-panel">
+    <div class="uec-dashboard-section-head"><div><p>Completed journeys assigned to your account.</p></div><a class="uec-btn" href="{% url 'website:driver_completed_pdf' %}">Export PDF</a></div>
+    <div class="uec-dashboard-jobs">
+      {% for booking in bookings %}
+        <article class="uec-dashboard-job">
+          <div class="uec-dashboard-job-head"><div><p class="uec-eyebrow">Booking #{{ booking.pk }}</p><h2>{{ booking.date }}{% if booking.time %} · {{ booking.time }}{% endif %}</h2></div><span class="uec-dashboard-status">Completed{% if booking.completed_at %} · {{ booking.completed_at|date:"d/m/Y H:i" }}{% endif %}</span></div>
+          <p><strong>Customer:</strong> {{ booking.name }}</p>
+          <p><strong>Journey:</strong> {{ booking.pickup }} &rarr; {{ booking.dropoff|default:"Hourly hire" }}</p>
+          <p><strong>Vehicle:</strong> {% if booking.assigned_vehicle %}{{ booking.assigned_vehicle.make }} {{ booking.assigned_vehicle.model }} · {{ booking.assigned_vehicle.registration }}{% else %}{{ booking.vehicle|default:"Not specified" }}{% endif %}</p>
+        </article>
+      {% empty %}<p>You have no completed bookings yet.</p>{% endfor %}
+    </div>
+  </section>
+{% endif %}
+{% endblock %}

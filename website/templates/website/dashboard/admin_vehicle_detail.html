@@ -1,0 +1,54 @@
+{% extends "website/dashboard/base.html" %}{% load static %}
+{% block dashboard_title %}Vehicle details{% endblock %}
+{% block dashboard_content %}
+<section class="uec-dashboard-panel">
+  <div class="uec-dashboard-section-head">
+    <div><h2>{{ vehicle.booking_name }}</h2><p>{% if vehicle.active %}Active in the booking catalogue{% else %}Inactive — hidden from the booking form{% endif %}</p></div>
+    <a class="uec-btn uec-btn--ghost" href="{% url 'website:admin_vehicles' %}">Back to vehicles</a>
+  </div>
+  <div class="uec-dashboard-vehicle-detail">
+    <div class="uec-dashboard-vehicle-detail-photo">
+      {% if vehicle.image %}
+        <img src="{{ vehicle.image.url }}" alt="{{ vehicle.booking_name }}">
+      {% elif vehicle.catalog_image %}
+        <img src="{% static vehicle.catalog_image %}" alt="{{ vehicle.booking_name }}">
+      {% else %}
+        <p>No photo has been added.</p>
+      {% endif %}
+    </div>
+    <dl class="uec-dashboard-details">
+      <div><dt>Make</dt><dd>{{ vehicle.make }}</dd></div>
+      <div><dt>Model</dt><dd>{{ vehicle.model }}</dd></div>
+      <div><dt>Assigned driver</dt><dd>{{ vehicle.assigned_driver|default:"Not assigned" }}</dd></div>
+      <div><dt>Registration</dt><dd>{{ vehicle.registration|default:"—" }}</dd></div>
+      <div><dt>Year</dt><dd>{{ vehicle.year|default:"—" }}</dd></div>
+      <div><dt>Colour</dt><dd>{{ vehicle.colour|default:"—" }}</dd></div>
+      <div><dt>Passenger capacity</dt><dd>{{ vehicle.passenger_capacity }}</dd></div>
+      <div><dt>Luggage capacity</dt><dd>{{ vehicle.luggage_capacity|default:"—" }}</dd></div>
+      <div><dt>Description</dt><dd>{{ vehicle.description|default:"—"|linebreaksbr }}</dd></div>
+      <div><dt>Features</dt><dd>{{ vehicle.features|default:"—"|linebreaksbr }}</dd></div>
+      <div><dt>Logbook</dt><dd>{% if vehicle.logbook %}<a href="{% url 'website:admin_private_document' 'vehicle-logbook' vehicle.pk %}">Download document</a>{% else %}Not uploaded{% endif %}</dd></div>
+      <div><dt>MOT due date / six-month inspection</dt><dd>{{ vehicle.mot_due_date|date:"j M Y"|default:"—" }}</dd></div>
+      <div><dt>Insurance</dt><dd>{% if vehicle.insurance_document %}<a href="{% url 'website:admin_private_document' 'vehicle-insurance' vehicle.pk %}">Download document</a>{% else %}Not uploaded{% endif %}{% if vehicle.get_insurance_frequency_display %} · {{ vehicle.get_insurance_frequency_display }}{% endif %}</dd></div>
+      <div><dt>Booking price</dt><dd>{% if vehicle.pricing_key %}Standard estimate available{% else %}Price on request{% endif %}</dd></div>
+      <div><dt>Added</dt><dd>{{ vehicle.created|date:"j M Y, H:i" }}</dd></div>
+    </dl>
+  </div>
+  <h3>Edit vehicle details and documents</h3>
+  <form method="post" enctype="multipart/form-data" class="uec-dashboard-form">
+    {% csrf_token %}
+    {{ vehicle_form.as_p }}
+    <button class="uec-btn" type="submit">Save vehicle details</button>
+  </form>
+  <form method="post" action="{% url 'website:admin_assign_vehicle_driver' vehicle.pk %}" class="uec-dashboard-form">
+    {% csrf_token %}
+    {{ vehicle_driver_form.as_p }}
+    <button class="uec-btn" type="submit">Save assigned driver</button>
+  </form>
+  <form method="post" action="{% url 'website:admin_set_vehicle_active' vehicle.pk %}">
+    {% csrf_token %}
+    <input type="hidden" name="active" value="{% if vehicle.active %}0{% else %}1{% endif %}">
+    <button class="uec-btn uec-btn--ghost" type="submit">{% if vehicle.active %}Deactivate vehicle{% else %}Activate vehicle{% endif %}</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "website/dashboard/base.html" %}
+{% block dashboard_title %}Invoice {{ invoice.number }}{% endblock %}
+{% block dashboard_content %}
+<section class="uec-dashboard-panel">
+  <div class="uec-dashboard-section-head">
+    <div><h2>{{ invoice.number }}</h2><p>{{ invoice.get_status_display }}{% if invoice.sent_at %} · Sent {{ invoice.sent_at|date:"j M Y, H:i" }}{% endif %}</p></div>
+    <nav class="uec-dashboard-actions">
+      <a class="uec-btn uec-btn--ghost" href="{% url 'website:admin_invoice_pdf' invoice.pk %}">Download PDF</a>
+      <a class="uec-btn uec-btn--ghost" href="{% url 'website:admin_booking_detail' invoice.enquiry_id %}">Open booking</a>
+    </nav>
+  </div>
+  <dl class="uec-dashboard-details">
+    <div><dt>Business</dt><dd>{{ invoice.business_name|default:"Not provided" }}</dd></div>
+    <div><dt>VAT number</dt><dd>{{ invoice.vat_number|default:"Not provided" }}</dd></div>
+    <div><dt>Customer</dt><dd>{{ invoice.customer_name }} · <a href="mailto:{{ invoice.customer_email }}">{{ invoice.customer_email }}</a></dd></div>
+    <div><dt>Customer billing address</dt><dd>{{ invoice.customer_address|default:"Not provided"|linebreaksbr }}</dd></div>
+    <div><dt>Service category</dt><dd>{{ invoice.get_service_category_display }}</dd></div>
+    <div><dt>Journey</dt><dd>{{ invoice.pickup|default:"—" }}{% if invoice.dropoff %} → {{ invoice.dropoff }}{% endif %}</dd></div>
+    <div><dt>Service date and time</dt><dd>{{ invoice.service_date|default:"—" }}{% if invoice.service_time %} · {{ invoice.service_time }}{% endif %}</dd></div>
+    {% if invoice.return_date or invoice.return_time %}<div><dt>Return</dt><dd>{{ invoice.return_date }}{% if invoice.return_time %} · {{ invoice.return_time }}{% endif %}</dd></div>{% endif %}
+    {% if invoice.hours %}<div><dt>Hours</dt><dd>{{ invoice.hours }}</dd></div>{% endif %}
+    {% if invoice.vehicle %}<div><dt>Vehicle</dt><dd>{{ invoice.vehicle }}</dd></div>{% endif %}
+    {% if invoice.passengers %}<div><dt>Passengers</dt><dd>{{ invoice.passengers }}</dd></div>{% endif %}
+    {% if invoice.luggage %}<div><dt>Luggage</dt><dd>{{ invoice.luggage }}</dd></div>{% endif %}
+    <div><dt>Invoice date</dt><dd>{{ invoice.issue_date|date:"j M Y" }}</dd></div>
+    <div><dt>Due date</dt><dd>{{ invoice.due_date|date:"j M Y" }}</dd></div>
+    <div><dt>Net amount</dt><dd>£{{ invoice.amount|floatformat:2 }}</dd></div>
+    <div><dt>VAT</dt><dd>{{ invoice.vat_rate|floatformat:2 }}% · £{{ invoice.vat_amount|floatformat:2 }}</dd></div>
+    <div><dt>Total due</dt><dd><strong>£{{ invoice.total_amount|floatformat:2 }}</strong></dd></div>
+  </dl>
+  {% if invoice.status != "paid" %}
+    <form method="post" action="{% url 'website:admin_invoice_send' invoice.pk %}">
+      {% csrf_token %}
+      <button class="uec-btn" type="submit">{% if invoice.status == "sent" %}Resend invoice{% else %}Email invoice to customer{% endif %}</button>
+    </form>
+  {% endif %}
+</section>
+
+{% if invoice_form %}
+<section class="uec-dashboard-panel">
+  <h2>Edit draft</h2>
+  <form method="post" action="{% url 'website:admin_invoice_update' invoice.pk %}" class="uec-dashboard-form">
+    {% csrf_token %}
+    {{ invoice_form.as_p }}
+    <button class="uec-btn uec-btn--ghost" type="submit">Save draft changes</button>
+  </form>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "website/dashboard/base.html" %}
+{% block dashboard_title %}Invoices{% endblock %}
+{% block dashboard_content %}
+<section class="uec-dashboard-panel">
+  <div class="uec-dashboard-section-head">
+    <div><h2>Invoices</h2><p>Draft, download and email customer invoices.</p></div>
+    <a class="uec-btn uec-btn--ghost" href="{% url 'website:admin_bookings' %}">Find a booking</a>
+  </div>
+  <div class="uec-dashboard-table-wrap">
+    <table class="uec-dashboard-table">
+      <thead><tr><th>Invoice</th><th>Customer / booking</th><th>Issue / due</th><th>Net</th><th>VAT</th><th>Total</th><th>Status</th></tr></thead>
+      <tbody>
+      {% for invoice in invoices %}
+        <tr>
+          <td><a href="{% url 'website:admin_invoice_detail' invoice.pk %}"><strong>{{ invoice.number }}</strong></a></td>
+          <td>{{ invoice.customer_name|default:invoice.enquiry.name }}<br>Booking #{{ invoice.enquiry_id }}</td>
+          <td>{{ invoice.issue_date|date:"j M Y" }}<br>Due {{ invoice.due_date|date:"j M Y" }}</td>
+          <td>£{{ invoice.amount|floatformat:2 }}</td>
+          <td>£{{ invoice.vat_amount|floatformat:2 }} ({{ invoice.vat_rate|floatformat:2 }}%)</td>
+          <td><strong>£{{ invoice.total_amount|floatformat:2 }}</strong></td>
+          <td>{{ invoice.get_status_display }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="7">No invoices yet. Open a booking and choose “Create invoice”.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

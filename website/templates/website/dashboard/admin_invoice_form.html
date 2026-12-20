@@ -1,0 +1,15 @@
+{% extends "website/dashboard/base.html" %}
+{% block dashboard_title %}Create invoice{% endblock %}
+{% block dashboard_content %}
+<section class="uec-dashboard-panel">
+  <div class="uec-dashboard-section-head">
+    <div><h2>Invoice for booking #{{ booking.pk }}</h2><p>Booking details and the available price are prefilled. The customer billing address comes from the booking address details and may include flight information, so review it and edit any field before saving.</p></div>
+    <a class="uec-btn uec-btn--ghost" href="{% url 'website:admin_booking_detail' booking.pk %}">Back to booking</a>
+  </div>
+  <form method="post" class="uec-dashboard-form">
+    {% csrf_token %}
+    {{ invoice_form.as_p }}
+    <button class="uec-btn" type="submit">Save draft invoice</button>
+  </form>
+</section>
+{% endblock %}

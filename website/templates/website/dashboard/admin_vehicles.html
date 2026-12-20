@@ -1,0 +1,23 @@
+{% extends "website/dashboard/base.html" %}{% load static %}
+{% block dashboard_title %}Vehicles{% endblock %}
+{% block dashboard_content %}
+<section class="uec-dashboard-panel">
+  <div class="uec-dashboard-section-head">
+    <div><h2>Fleet</h2><p>Choose a vehicle to see its full details.</p></div>
+    <a class="uec-btn" href="{% url 'website:admin_vehicle_add' %}">Add vehicle</a>
+  </div>
+  <div class="uec-dashboard-table-wrap"><table class="uec-dashboard-table">
+    <thead><tr><th>Photo</th><th>Vehicle</th><th>Driver</th><th>Registration</th><th>Colour / year</th><th>Capacity</th><th>Status</th><th>Access</th></tr></thead>
+    <tbody>{% for vehicle in vehicles %}<tr>
+      <td><a href="{% url 'website:admin_vehicle_detail' vehicle.pk %}">{% if vehicle.image %}<img class="uec-dashboard-vehicle-photo" src="{{ vehicle.image.url }}" alt="{{ vehicle.booking_name }}">{% elif vehicle.catalog_image %}<img class="uec-dashboard-vehicle-photo" src="{% static vehicle.catalog_image %}" alt="{{ vehicle.booking_name }}">{% else %}—{% endif %}</a></td>
+      <td><a href="{% url 'website:admin_vehicle_detail' vehicle.pk %}">{{ vehicle.booking_name }}</a></td>
+      <td>{{ vehicle.assigned_driver|default:"Not assigned" }}</td>
+      <td>{{ vehicle.registration|default:"—" }}</td>
+      <td>{{ vehicle.colour|default:"—" }}{% if vehicle.year %} · {{ vehicle.year }}{% endif %}</td>
+      <td>{{ vehicle.passenger_capacity }} passengers{% if vehicle.luggage_capacity %} · {{ vehicle.luggage_capacity }}{% endif %}</td>
+      <td>{% if vehicle.active %}Active{% else %}Inactive{% endif %}</td>
+      <td><form method="post" action="{% url 'website:admin_set_vehicle_active' vehicle.pk %}">{% csrf_token %}<input type="hidden" name="active" value="{% if vehicle.active %}0{% else %}1{% endif %}"><button type="submit">{% if vehicle.active %}Deactivate{% else %}Activate{% endif %}</button></form></td>
+    </tr>{% empty %}<tr><td colspan="8">No vehicles added.</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+{% endblock %}

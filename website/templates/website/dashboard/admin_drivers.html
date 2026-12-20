@@ -1,0 +1,23 @@
+{% extends "website/dashboard/base.html" %}{% load static %}
+{% block dashboard_title %}Drivers{% endblock %}
+{% block dashboard_content %}
+<section class="uec-dashboard-panel">
+  <div class="uec-dashboard-section-head">
+    <div><h2>Driver accounts</h2><p>Select a driver to see their details and profile photo.</p></div>
+    <a class="uec-btn" href="{% url 'website:admin_driver_add' %}">Add driver</a>
+  </div>
+  <div class="uec-dashboard-table-wrap"><table class="uec-dashboard-table">
+    <thead><tr><th>Photo</th><th>Name</th><th>Username</th><th>Usual vehicle</th><th>Email</th><th>Phone</th><th>Status</th><th>Access</th></tr></thead>
+    <tbody>{% for driver in drivers %}<tr>
+      <td><a href="{% url 'website:admin_driver_detail' driver.pk %}">{% if driver.photo %}<img class="uec-dashboard-driver-photo" src="{{ driver.photo.url }}" alt="{{ driver.name }}">{% else %}—{% endif %}</a></td>
+      <td><a href="{% url 'website:admin_driver_detail' driver.pk %}">{{ driver.name }}</a></td>
+      <td>{{ driver.user.username|default:"No account linked" }}</td>
+      <td>{{ driver.assigned_vehicle|default:"Not assigned" }}</td>
+      <td>{{ driver.email|default:"—" }}</td>
+      <td>{{ driver.phone }}</td>
+      <td>{% if driver.active %}Active{% else %}Inactive{% endif %}</td>
+      <td>{% if driver.user_id %}<form method="post" action="{% url 'website:admin_set_driver_active' driver.pk %}">{% csrf_token %}<input type="hidden" name="active" value="{% if driver.active %}0{% else %}1{% endif %}"><button type="submit">{% if driver.active %}Deactivate{% else %}Activate{% endif %}</button></form>{% endif %}</td>
+    </tr>{% empty %}<tr><td colspan="8">No drivers created.</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+{% endblock %}

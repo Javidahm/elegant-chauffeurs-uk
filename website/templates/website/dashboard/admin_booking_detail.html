@@ -1,0 +1,118 @@
+{% extends "website/dashboard/base.html" %}
+{% block dashboard_title %}Booking #{{ booking.pk }}{% endblock %}
+{% block dashboard_content %}
+<section class="uec-dashboard-panel">
+  <div class="uec-dashboard-section-head">
+    <div><h2>{{ booking.name }}</h2><p>{{ booking.get_status_display }} · Received {{ booking.created|date:"j M Y, H:i" }}</p></div>
+    <a class="uec-btn uec-btn--ghost" href="{% url 'website:admin_bookings' %}">Back to bookings</a>
+  </div>
+  <div class="uec-dashboard-details">
+    <div><dt>Customer email</dt><dd><a href="mailto:{{ booking.email }}">{{ booking.email }}</a></dd></div>
+    <div><dt>Customer phone</dt><dd><a href="tel:{{ booking.phone }}">{{ booking.phone }}</a></dd></div>
+    <div><dt>Journey type</dt><dd>{{ booking.trip|default:"—" }}</dd></div>
+    <div><dt>Pick-up</dt><dd>{{ booking.pickup|default:"—" }}</dd></div>
+    <div><dt>Drop-off</dt><dd>{{ booking.dropoff|default:"Hourly hire" }}</dd></div>
+    <div><dt>Address / flight details</dt><dd>{{ booking.address_details|default:"—" }}</dd></div>
+    <div><dt>Pick-up date and time</dt><dd>{{ booking.date|default:"—" }}{% if booking.time %} at {{ booking.time }}{% endif %}</dd></div>
+    <div><dt>Return date and time</dt><dd>{% if booking.return_date or booking.return_time %}{{ booking.return_date }} {{ booking.return_time }}{% else %}—{% endif %}</dd></div>
+    <div><dt>Hours requested</dt><dd>{{ booking.hours|default:"—" }}</dd></div>
+    <div><dt>Vehicle chosen by customer</dt><dd>{{ booking.vehicle|default:"—" }}</dd></div>
+    <div><dt>Passengers</dt><dd>{{ booking.passengers|default:"—" }}</dd></div>
+    <div><dt>Luggage</dt><dd>{{ booking.luggage|default:"—" }}</dd></div>
+    <div><dt>Customer message</dt><dd>{{ booking.notes|default:"No additional message"|linebreaksbr }}</dd></div>
+    <div><dt>Estimated price</dt><dd>{{ booking.estimated_price|default:"—" }}</dd></div>
+    <div><dt>Final price</dt><dd>{% if booking.final_price is not None %}£{{ booking.final_price }}{% else %}—{% endif %}</dd></div>
+    <div><dt>Assignment status</dt><dd>{{ booking.get_assignment_status_display }}</dd></div>
+    <div><dt>Assigned driver</dt><dd>{{ booking.assigned_driver|default:"Unassigned" }}</dd></div>
+    <div><dt>Assigned vehicle</dt><dd>{{ booking.assigned_vehicle|default:"Unassigned" }}</dd></div>
+  </div>
+</section>
+
+<section class="uec-dashboard-panel">
+  <div class="uec-dashboard-section-head">
+    <div><h2>Invoice</h2>{% if invoice %}<p>{{ invoice.number }} · {{ invoice.get_status_display }} · GBP £{{ invoice.total_amount|floatformat:2 }}</p>{% else %}<p>Create and email an invoice for this booking.</p>{% endif %}</div>
+    {% if invoice %}
+      <a class="uec-btn" href="{% url 'website:admin_invoice_detail' invoice.pk %}">Open invoice</a>
+    {% else %}
+      <a class="uec-btn" href="{% url 'website:admin_invoice_create' booking.pk %}">Create invoice</a>
+    {% endif %}
+  </div>
+</section>
+
+<section class="uec-dashboard-panel">
+  <h2>Update booking or change driver</h2>
+  <p>Changing the driver sends a confirmation request. The booking becomes assigned only after that driver accepts.</p>
+  <form method="post" action="{% url 'website:admin_update_booking' booking.pk %}" class="uec-dashboard-form">
+    {% csrf_token %}
+    <input type="hidden" name="return_to" value="detail">
+    {{ assignment_form.non_field_errors }}
+    <label for="{{ assignment_form.status.id_for_label }}">Booking status</label>
+    {{ assignment_form.status }}
+    {{ assignment_form.status.errors }}
+    <label for="{{ assignment_form.assignment_status.id_for_label }}">Driver confirmation status</label>
+    {{ assignment_form.assignment_status }}
+    {{ assignment_form.assignment_status.errors }}
+    <label for="{{ assignment_form.assigned_driver.id_for_label }}">Assigned driver</label>
+    <select name="{{ assignment_form.assigned_driver.html_name }}" id="{{ assignment_form.assigned_driver.id_for_label }}" class="uec-booking-driver-select">
+      <option value="">Unassigned</option>
+      {% for driver in assignment_form.fields.assigned_driver.queryset %}
+        <option value="{{ driver.pk }}" data-vehicle-id="{% if driver.assigned_vehicle and driver.assigned_vehicle.active %}{{ driver.assigned_vehicle_id }}{% endif %}"{% if booking.assigned_driver_id == driver.pk %} selected{% endif %}>{{ driver.name }}{% if driver.assigned_vehicle %} · usually drives {{ driver.assigned_vehicle }}{% endif %}</option>
+      {% endfor %}
+    </select>
+    {{ assignment_form.assigned_driver.errors }}
+    <small>Selecting a driver chooses their usual vehicle; choose another vehicle below if needed.</small>
+    <label for="{{ assignment_form.assigned_vehicle.id_for_label }}">Assigned vehicle</label>
+    <select name="{{ assignment_form.assigned_vehicle.html_name }}" id="{{ assignment_form.assigned_vehicle.id_for_label }}">
+      <option value="">Unassigned</option>
+      {% for vehicle in assignment_form.fields.assigned_vehicle.queryset %}
+        <option value="{{ vehicle.pk }}"{% if booking.assigned_vehicle_id == vehicle.pk %} selected{% endif %}>{{ vehicle.make }} {{ vehicle.model }} · {{ vehicle.registration|default:"No registration" }}</option>
+      {% endfor %}
+    </select>
+    {{ assignment_form.assigned_vehicle.errors }}
+    <label for="{{ assignment_form.final_price.id_for_label }}">Final price (£)</label>
+    {{ assignment_form.final_price }}
+    {{ assignment_form.final_price.errors }}
+    <button class="uec-btn" type="submit">Save booking</button>
+  </form>
+</section>
+
+<section class="uec-dashboard-panel">
+  <h2>Driver confirmations</h2>
+  <div class="uec-dashboard-table-wrap">
+    <table class="uec-dashboard-table">
+      <thead><tr><th>Driver</th><th>Vehicle</th><th>Response</th><th>Last updated</th></tr></thead>
+      <tbody>
+      {% for offer in driver_offers %}
+        <tr><td>{{ offer.driver.name }}</td><td>{{ offer.vehicle }}</td><td>{{ offer.get_status_display }}</td><td>{% if offer.responded_at %}{{ offer.responded_at|date:"j M Y, H:i" }}{% else %}{{ offer.created|date:"j M Y, H:i" }}{% endif %}</td></tr>
+      {% empty %}
+        <tr><td colspan="4">No driver confirmation requests have been sent.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<script>
+document.querySelectorAll(".uec-booking-driver-select").forEach(function (driverSelect) {
+  driverSelect.addEventListener("change", function () {
+    var vehicleId = driverSelect.selectedOptions[0].dataset.vehicleId;
+    if (!vehicleId) return;
+    var vehicleSelect = driverSelect.form.elements.assigned_vehicle;
+    if (vehicleSelect) vehicleSelect.value = vehicleId;
+  });
+});
+</script>
+
+<section class="uec-dashboard-panel">
+  <h2>All information submitted by the customer</h2>
+  {% if booking.data %}
+  <dl class="uec-dashboard-details">
+    {% for field, value in booking.data.items %}
+      <div><dt>{{ field }}</dt><dd>{{ value|default:"—"|linebreaksbr }}</dd></div>
+    {% endfor %}
+  </dl>
+  {% else %}
+  <p>No original form data is available for this booking.</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "website/dashboard/base.html" %}
+{% block dashboard_title %}Dashboard overview{% endblock %}
+{% block dashboard_content %}
+<section class="uec-dashboard-stats">
+  <a class="uec-dashboard-stat" href="{% url 'website:admin_bookings' %}"><span>All bookings</span><strong>{{ booking_count }}</strong><small>Manage assignments and status</small></a>
+  <a class="uec-dashboard-stat" href="{% url 'website:admin_bookings' %}"><span>New / quoted</span><strong>{{ new_booking_count }}</strong><small>Bookings needing attention</small></a>
+  <a class="uec-dashboard-stat" href="{% url 'website:admin_drivers' %}"><span>Active drivers</span><strong>{{ driver_count }}</strong><small>Create and manage accounts</small></a>
+  <a class="uec-dashboard-stat" href="{% url 'website:admin_vehicles' %}"><span>Active vehicles</span><strong>{{ vehicle_count }}</strong><small>Add and manage fleet</small></a>
+</section>
+
+<section class="uec-dashboard-panel">
+  <div class="uec-dashboard-section-head"><div><h2>Recent bookings</h2><p>Latest customer requests across the business.</p></div><a class="uec-btn" href="{% url 'website:admin_bookings' %}">View all bookings</a></div>
+  <div class="uec-dashboard-table-wrap">
+    <table class="uec-dashboard-table">
+      <thead><tr><th>Booking</th><th>Journey</th><th>Date</th><th>Status</th></tr></thead>
+      <tbody>{% for booking in recent_bookings %}<tr><td>#{{ booking.pk }} · {{ booking.name }}</td><td>{{ booking.pickup }} &rarr; {{ booking.dropoff|default:"Hourly hire" }}</td><td>{{ booking.date }} {{ booking.time }}</td><td>{{ booking.get_status_display }}</td></tr>{% empty %}<tr><td colspan="4">No bookings yet.</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

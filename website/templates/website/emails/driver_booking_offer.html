@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <body style="margin:0;padding:24px;font-family:Arial,sans-serif;color:#222;line-height:1.6">
+    <h1 style="font-size:22px">New booking request</h1>
+    <p>Hello {{ driver.name }},</p>
+    <p>A booking matching your vehicle is waiting for your response.</p>
+    <p>
+      Booking: #{{ offer.enquiry_id }}<br>
+      Date: {{ offer.enquiry.date }}<br>
+      Pick-up time: {{ offer.enquiry.time }}<br>
+      Pick-up: {{ offer.enquiry.pickup }}<br>
+      Drop-off: {{ offer.enquiry.dropoff|default:"Hourly hire" }}<br>
+      Vehicle: {{ vehicle_name }}
+    </p>
+    <p><a href="{{ response_url }}">Sign in to accept or decline this booking</a></p>
+    <p>UK Elegant Chauffeurs</p>
+  </body>
+</html>

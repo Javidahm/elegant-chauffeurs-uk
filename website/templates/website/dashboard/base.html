@@ -1,0 +1,42 @@
+{% extends "website/base.html" %}
+{% block title %}Dashboard | UK Elegant Chauffeurs{% endblock %}
+{% block body_class %}uec-dashboard-body{% endblock %}
+{% block content %}
+<main class="uec uec-dashboard">
+  <div class="uec-dashboard-shell{% if not user.is_authenticated %} uec-dashboard-shell--guest{% endif %}">
+    {% if user.is_authenticated %}
+    <aside class="uec-dashboard-sidebar">
+      <a class="uec-dashboard-brand" href="{% url 'website:dashboard' %}"><span class="uec-dashboard-brand-mark">UE</span><span>Elegant Chauffeurs<small>Operations</small></span></a>
+      <nav class="uec-dashboard-nav" aria-label="Dashboard navigation">
+        {% if user.is_staff %}
+          <a href="{% url 'website:admin_dashboard' %}"{% if request.resolver_match.url_name == "admin_dashboard" %} aria-current="page"{% endif %}>Dashboard</a>
+          <a href="{% url 'website:admin_bookings' %}"{% if request.resolver_match.url_name == "admin_bookings" or request.resolver_match.url_name == "admin_booking_detail" %} aria-current="page"{% endif %}>Bookings</a>
+          <a href="{% url 'website:admin_invoices' %}"{% if request.resolver_match.url_name == "admin_invoices" or request.resolver_match.url_name == "admin_invoice_detail" or request.resolver_match.url_name == "admin_invoice_create" %} aria-current="page"{% endif %}>Invoices</a>
+          <a href="{% url 'website:admin_drivers' %}"{% if request.resolver_match.url_name == "admin_drivers" or request.resolver_match.url_name == "admin_driver_add" or request.resolver_match.url_name == "admin_driver_detail" %} aria-current="page"{% endif %}>Drivers</a>
+          <a href="{% url 'website:admin_vehicles' %}"{% if request.resolver_match.url_name == "admin_vehicles" or request.resolver_match.url_name == "admin_vehicle_add" or request.resolver_match.url_name == "admin_vehicle_detail" %} aria-current="page"{% endif %}>Vehicles</a>
+        {% else %}
+          <a href="{% url 'website:driver_dashboard' %}"{% if request.resolver_match.url_name == "driver_dashboard" %} aria-current="page"{% endif %}>Dashboard</a>
+          <a href="{% url 'website:driver_booking_offers' %}"{% if request.resolver_match.url_name == "driver_booking_offers" %} aria-current="page"{% endif %}>Booking requests</a>
+          <a href="{% url 'website:driver_upcoming_bookings' %}"{% if request.resolver_match.url_name == "driver_upcoming_bookings" %} aria-current="page"{% endif %}>Upcoming jobs</a>
+          <a href="{% url 'website:driver_completed_bookings' %}"{% if request.resolver_match.url_name == "driver_completed_bookings" %} aria-current="page"{% endif %}>Completed jobs</a>
+          <a href="{% url 'website:driver_completed_pdf' %}">Export completed jobs (PDF)</a>
+        {% endif %}
+      </nav>
+    </aside>
+    {% endif %}
+    <div class="uec-dashboard-main">
+      <header class="uec-dashboard-head">
+        <div><p class="uec-eyebrow">{% if user.is_staff %}Administration{% elif user.is_authenticated %}Driver portal{% else %}Account access{% endif %}</p><h1 class="uec-h2">{% block dashboard_title %}Dashboard{% endblock %}</h1></div>
+        {% if user.is_authenticated %}
+        <nav class="uec-dashboard-actions">
+          <a class="uec-btn uec-btn--ghost" href="{% url 'website:dashboard_password_change' %}">Change password</a>
+          <form method="post" action="{% url 'website:dashboard_logout' %}">{% csrf_token %}<button class="uec-btn uec-btn--ghost" type="submit">Sign out</button></form>
+        </nav>
+        {% endif %}
+      </header>
+      {% if messages %}<div class="uec-dashboard-messages" aria-live="polite">{% for message in messages %}<p class="{{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+      {% block dashboard_content %}{% endblock %}
+    </div>
+  </div>
+</main>
+{% endblock %}

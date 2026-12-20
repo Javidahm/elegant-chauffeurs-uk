@@ -1,0 +1,15 @@
+{% extends "website/dashboard/base.html" %}
+{% block dashboard_title %}Add vehicle{% endblock %}
+{% block dashboard_content %}
+<section class="uec-dashboard-panel">
+  <h2>Vehicle details</h2>
+  <form method="post" enctype="multipart/form-data" class="uec-dashboard-form">
+    {% csrf_token %}
+    {{ vehicle_form.as_p }}
+    <div class="uec-dashboard-actions">
+      <button class="uec-btn" type="submit">Save vehicle</button>
+      <a class="uec-btn uec-btn--ghost" href="{% url 'website:admin_vehicles' %}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

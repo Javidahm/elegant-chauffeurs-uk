@@ -1,0 +1,16 @@
+{% extends "website/dashboard/base.html" %}
+{% block dashboard_title %}Add driver{% endblock %}
+{% block dashboard_content %}
+<section class="uec-dashboard-panel">
+  <h2>Driver account and profile</h2>
+  <p>Set a username and initial password, then give the login details to the driver securely.</p>
+  <form method="post" enctype="multipart/form-data" class="uec-dashboard-form">
+    {% csrf_token %}
+    {{ driver_form.as_p }}
+    <div class="uec-dashboard-actions">
+      <button class="uec-btn" type="submit">Create driver account</button>
+      <a class="uec-btn uec-btn--ghost" href="{% url 'website:admin_drivers' %}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

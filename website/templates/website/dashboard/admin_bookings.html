@@ -1,0 +1,41 @@
+{% extends "website/dashboard/base.html" %}
+{% block dashboard_title %}Bookings{% endblock %}
+{% block dashboard_content %}
+<section class="uec-dashboard-panel">
+  <div class="uec-dashboard-section-head">
+    <div><h2>All bookings</h2><p>Review the assigned driver, vehicle and driver confirmation status. Open a booking to change its assignment.</p></div>
+  </div>
+  <div class="uec-dashboard-table-wrap">
+    <table class="uec-dashboard-table">
+      <thead>
+        <tr><th>Booking / customer</th><th>Journey / requested vehicle</th><th>Date &amp; time</th><th>Assigned driver / vehicle</th><th>Driver confirmation</th><th>Booking status</th></tr>
+      </thead>
+      <tbody>
+      {% for booking in bookings %}
+        <tr>
+          <td>
+            <strong><a href="{% url 'website:admin_booking_detail' booking.pk %}">#{{ booking.pk }} · {{ booking.name }}</a></strong><br>
+            <a href="mailto:{{ booking.email }}">{{ booking.email }}</a><br>
+            <a href="tel:{{ booking.phone }}">{{ booking.phone }}</a><br>
+            <a href="{% url 'website:admin_booking_detail' booking.pk %}">Open booking / change driver or vehicle</a>
+          </td>
+          <td>
+            {{ booking.pickup }}<br><span aria-hidden="true">&rarr;</span> {{ booking.dropoff|default:"Hourly hire" }}<br>
+            <strong>Customer chose:</strong> {{ booking.vehicle|default:"—" }}
+          </td>
+          <td>{{ booking.date }}<br>{{ booking.time }}</td>
+          <td>
+            {% if booking.assigned_driver %}{{ booking.assigned_driver.name }}{% else %}Not assigned{% endif %}<br>
+            <strong>Vehicle:</strong> {{ booking.assigned_vehicle|default:"Not assigned" }}
+          </td>
+          <td>{{ booking.get_assignment_status_display }}</td>
+          <td>{{ booking.get_status_display }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6">No bookings yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

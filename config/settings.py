@@ -82,12 +82,34 @@ WSGI_APPLICATION = "config.wsgi.application"
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+DB_ENGINE = os.environ.get("DB_ENGINE", "sqlite").lower()
+if DB_ENGINE == "mysql":
+    required_db_settings = ("DB_NAME", "DB_USER", "DB_PASSWORD", "DB_HOST")
+    missing_db_settings = [name for name in required_db_settings if not os.environ.get(name)]
+    if missing_db_settings:
+        raise RuntimeError(
+            "DB_ENGINE=mysql requires: " + ", ".join(missing_db_settings)
+        )
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.mysql",
+            "NAME": os.environ["DB_NAME"],
+            "USER": os.environ["DB_USER"],
+            "PASSWORD": os.environ["DB_PASSWORD"],
+            "HOST": os.environ["DB_HOST"],
+            "PORT": os.environ.get("DB_PORT", "3306"),
+            "OPTIONS": {"charset": "utf8mb4"},
+        }
     }
-}
+elif DB_ENGINE == "sqlite":
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
+    }
+else:
+    raise RuntimeError("DB_ENGINE must be either 'sqlite' or 'mysql'.")
 
 
 # Password validation
@@ -128,24 +150,29 @@ STATIC_URL = "static/"
 
 
 STATIC_ROOT = BASE_DIR / "staticfiles"
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"
+PRIVATE_MEDIA_ROOT = BASE_DIR / "private_media"
 
-# E-Mail: ohne SMTP-Daten (EMAIL_HOST in .env) werden Mails nur in der Konsole ausgegeben
-if os.environ.get("EMAIL_HOST"):
-    MAILERS = {
-        "default": {
-            "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
-            "OPTIONS": {
-                "host": os.environ["EMAIL_HOST"],
-                "port": int(os.environ.get("EMAIL_PORT", "587")),
-                "username": os.environ.get("EMAIL_HOST_USER", ""),
-                "password": os.environ.get("EMAIL_HOST_PASSWORD", ""),
-                "use_tls": os.environ.get("EMAIL_USE_TLS", "1") == "1",
-            },
-        },
-    }
-else:
-    MAILERS = {"default": {"BACKEND": "django.core.mail.backends.console.EmailBackend"}}
+# GoDaddy SMTP configuration. Keep the mailbox password in the environment.
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_HOST = "smtpout.secureserver.net"
+EMAIL_PORT = 465
+EMAIL_HOST_USER = "inquiries@ukelegantchauffeur.co.uk"
+EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
+EMAIL_USE_TLS = False
+EMAIL_USE_SSL = True
+if EMAIL_USE_TLS and EMAIL_USE_SSL:
+    raise RuntimeError("EMAIL_USE_TLS and EMAIL_USE_SSL cannot both be enabled.")
 
-DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "UK Elegant Chauffeurs <bookings@example.co.uk>")
+DEFAULT_FROM_EMAIL = "UK Elegant Chauffeurs <inquiries@ukelegantchauffeur.co.uk>"
+SERVER_EMAIL = "inquiries@ukelegantchauffeur.co.uk"
 BOOKING_NOTIFY_EMAIL = os.environ.get("BOOKING_NOTIFY_EMAIL", "")
 COMPANY_PHONE = "+44 7593 863743"
+
+INVOICE_BUSINESS_NAME = os.environ.get("INVOICE_BUSINESS_NAME", "")
+INVOICE_BUSINESS_ADDRESS = os.environ.get("INVOICE_BUSINESS_ADDRESS", "")
+INVOICE_COMPANY_NUMBER = os.environ.get("INVOICE_COMPANY_NUMBER", "")
+INVOICE_VAT_NUMBER = os.environ.get("INVOICE_VAT_NUMBER", "")
+INVOICE_VAT_RATE = os.environ.get("INVOICE_VAT_RATE", "20.00")
+INVOICE_PAYMENT_DETAILS = os.environ.get("INVOICE_PAYMENT_DETAILS", "")

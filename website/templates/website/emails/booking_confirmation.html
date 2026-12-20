@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <body style="margin:0;padding:24px;font-family:Arial,sans-serif;color:#222;line-height:1.6">
+    <h1 style="font-size:22px">Your booking is confirmed</h1>
+    <p>Dear {{ booking.name }},</p>
+    <p>Your chauffeur and vehicle details are below.</p>
+    <h2 style="font-size:18px">Your chauffeur</h2>
+    {% if driver_photo_url %}
+      <p><img src="{{ driver_photo_url }}" alt="Photo of {{ driver.name }}" width="180" style="display:block;width:180px;height:auto;border-radius:8px"></p>
+    {% endif %}
+    <p><strong>{{ driver.name }}</strong></p>
+    <h2 style="font-size:18px">Your journey</h2>
+    <p>
+      Date: {{ booking.date }}<br>
+      Pick-up time: {{ booking.time }}<br>
+      Pick-up: {{ booking.pickup }}<br>
+      Drop-off: {{ booking.dropoff|default:"Hourly hire" }}<br>
+      Vehicle: {{ vehicle_name }}
+    </p>
+    <p>For assistance, call {{ company_phone }}.</p>
+    <p>UK Elegant Chauffeurs</p>
+  </body>
+</html>
